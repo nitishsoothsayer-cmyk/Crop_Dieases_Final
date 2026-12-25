@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123e2c">
+  <meta name="description" content="CropCare AI is a computer-vision demonstration for image-based crop leaf disease identification and preventive guidance.">
+
+  <title>CropCare AI | Intelligent Plant Health</title>
+
+  <link rel="stylesheet" href="./static/css/style.css?v=demo-20261218">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">🌿</span>
+        <span class="brand-name">CropCare AI</span>
+      </a>
+
+      <span class="header-label">AI-Powered Plant Health</span>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SMART AGRICULTURE · COMPUTER VISION</span>
+
+        <h1>Understand your crop's health with AI.</h1>
+
+        <p>
+          Upload a leaf image to identify possible crop diseases,
+          explore prediction results, and get preventive guidance
+          to support better farming decisions.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="./static/images/leaf-health-sample.png"
+          alt="Healthy green crop leaf"
+          class="plant-photo"
+        >
+      </div>
+    </section>
+
+    <section class="workspace">
+
+      <div class="upload-card">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>Upload leaf image</h2>
+            <p>Select a clear image of a crop leaf.</p>
+          </div>
+        </div>
+
+        <label for="imageInput" class="upload-area" id="dropArea">
+          <span class="upload-icon">📷</span>
+          <strong>Choose a leaf image</strong>
+          <span>or drag and drop your image here</span>
+          <small>Supported formats: JPG, JPEG, PNG</small>
+        </label>
+
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/png,image/jpeg,image/jpg"
+          hidden
+        >
+
+        <div id="previewContainer" class="preview-container" hidden>
+          <img id="previewImage" src="" alt="Selected leaf preview">
+
+          <div class="preview-info">
+            <strong id="fileName">Selected image</strong>
+            <span id="fileSize"></span>
+          </div>
+
+          <button type="button" id="removeImage" class="remove-btn">
+            Remove image
+          </button>
+        </div>
+
+        <button type="button" id="predictBtn" class="primary-btn" disabled>
+          Analyze Crop Image
+        </button>
+
+        <p class="upload-note">
+          AI predictions are indicative and should be reviewed before
+          taking crop-protection decisions.
+        </p>
+      </div>
+
+      <div class="result-card">
+        <div class="section-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2>Analysis results</h2>
+            <p>AI-generated disease prediction and guidance.</p>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <span class="empty-icon">🌱</span>
+          <h3>Ready to analyze</h3>
+          <p>
+            Upload a crop leaf image to view the prediction results here.
+          </p>
+        </div>
+
+        <div id="loadingState" class="loading-state" hidden>
+          <div class="loader"></div>
+          <p>Analyzing your crop image...</p>
+        </div>
+
+        <div id="resultContainer" hidden>
+
+          <div class="highest-match">
+            <span class="result-label">HIGHEST MATCH</span>
+            <h3 id="predictedClass">Prediction</h3>
+            <div class="confidence-row">
+              <strong id="confidenceScore">0%</strong>
+              <span>Model score</span>
+            </div>
+          </div>
+
+          <div class="prediction-section">
+            <h3>Top predictions</h3>
+            <div id="topPredictions" class="predictions-list"></div>
+          </div>
+
+          <div class="prevention-section">
+            <h3>Preventive guidance</h3>
+            <div id="preventiveMeasures">
+              <p>Guidance will appear after image analysis.</p>
+            </div>
+          </div>
+
+          <p class="disclaimer">
+            Model predictions are decision-support information, not a
+            confirmed diagnosis. Field inspection and expert validation
+            are recommended.
+          </p>
+
+        </div>
+
+        <div id="errorState" class="error-state" hidden>
+          <strong>Unable to analyze image</strong>
+          <p id="errorMessage"></p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="info-section">
+      <div>
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>From leaf image to actionable insights</h2>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-item">
+          <span>01</span>
+          <h3>Upload</h3>
+          <p>Provide a clear image of the crop leaf.</p>
+        </article>
+
+        <article class="info-item">
+          <span>02</span>
+          <h3>AI analysis</h3>
+          <p>The computer vision model analyzes visual patterns.</p>
+        </article>
+
+        <article class="info-item">
+          <span>03</span>
+          <h3>Insights</h3>
+          <p>Review predictions and preventive guidance.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 CropCare AI</span>
+      <span>Computer Vision for Smarter Agriculture</span>
+    </div>
+  </footer>
+
+  <script src="./static/js/script.js?v=demo-20261218"></script>
+
+</body>
+</html>
